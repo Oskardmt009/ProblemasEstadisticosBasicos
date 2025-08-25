@@ -51,26 +51,24 @@ let temperatura = [3.3, 4.3, 8.3, 2.4, 3.7, 2.3, 5.3];
 
 function favColor(colors)
 {
-    let verde = 0;
-    let azul = 0;
-    let rojo = 0;
+    let cuentaColor = {};
     for (let i = 0; i<colors.length; i++)
     {
-        if(colors[i]==="verde")
+        let color = colors[i];        
+        if(cuentaColor[color])
         {
-            verde++;
+            cuentaColor[color]++
         }
         else 
-            if(colors[i]==="rojo")
-            {   
-                rojo++;
-            }
-            else
-            {
-                azul++;5
-            }
+        {
+            cuentaColor[color] = 1
+        }
     }
-    console.log("El número favorito de colores es: " + verde + " verde, " + azul + " azul " + rojo + " rojo.")
+    console.log("El número favorito de colores es: ");
+    for (let color in cuentaColor)
+    {
+        console.log(`${color}: ${cuentaColor[color]}`);
+    }
 }
 
 let colors = ["verde", "azul", "rojo","verde", "azul", "verde","azul", "azul", "verde","verde", "azul", "rojo"]
